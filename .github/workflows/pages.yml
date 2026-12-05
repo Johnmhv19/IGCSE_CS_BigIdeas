@@ -23,8 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Prepare site root
+        run: |
+          mkdir -p _site
+          cp topic-5-internet-digital-currency/index.html _site/index.html
+          cp -r topic-5-internet-digital-currency _site/topic-5-internet-digital-currency
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: 'topic-5-internet-digital-currency'
+          path: '_site'
       - id: deployment
         uses: actions/deploy-pages@v4
