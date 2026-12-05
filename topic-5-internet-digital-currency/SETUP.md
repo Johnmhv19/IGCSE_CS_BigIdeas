@@ -6,50 +6,51 @@ in-app notifications to the Topic 5 lesson.
 Everything is backed by Supabase (the free tier is enough). This document
 walks through the one-time setup.
 
+**Your project:** [IGCSEDB](https://supabase.com/dashboard) - URL `https://xwgouwbcxtuypjddmkde.supabase.co`
+
 ---
 
-## 1. Create a Supabase project (5 minutes)
+## 1. Run the database schema (2 minutes)
 
-1. Go to supabase.com and sign up (free).
-2. New project -> pick a name, a strong database password, a region near you.
-3. Wait for the project to finish provisioning (about 1 minute).
+This is the only step that has to be done before anything works.
 
-## 2. Run the database schema (2 minutes)
+1. Open your project dashboard > **SQL Editor** > **New query**.
+2. Open `app/db/schema.sql` from this repo (it is also in the deployed
+   site at `app/db/schema.sql`), copy all of it, and paste it in.
+3. Click **Run**. It should report success.
 
-1. In your project, open SQL Editor -> New query.
-2. Open app/db/schema.sql from this repo, copy all of it, paste it in.
-3. Click Run. It should report success.
+This creates 6 tables, 19 row-level-security policies, the profile trigger
+and the `teacher_roster` view. It is safe to run more than once.
 
-This creates the tables, the row-level-security policies, the notifications
-table and the teacher_roster view.
+## 2. Add your keys (1 minute)
 
-## 3. Add your keys (1 minute)
+1. In the dashboard go to **Project Settings** > **API** (or **Data API**
+   on the newer layout).
+2. Copy the **anon public** key. The Project URL is already known:
+   `https://xwgouwbcxtuypjddmkde.supabase.co`
+3. Open `app/js/config.js` in this repo and paste them in:
 
-1. Open Project Settings -> API (or Data API on newer layouts).
-2. Copy the Project URL and the anon public key.
-3. Open app/js/config.js in this repo and paste them in:
-
-    window.APP_CONFIG = {
-      SUPABASE_URL: 'https://xxxxxxxxxxxx.supabase.co',
-      SUPABASE_ANON_KEY: 'eyJhbGciOi...'
-    };
+       window.APP_CONFIG = {
+         SUPABASE_URL: 'https://xwgouwbcxtuypjddmkde.supabase.co',
+         SUPABASE_ANON_KEY: 'eyJhbGciOi...'
+       };
 
 Commit that change. The anon key is designed to be public - the database is
 protected by the RLS policies in the schema, not by hiding the key.
 
-## 4. Turn off email confirmation (important)
+## 3. Turn off email confirmation (important)
 
 By default Supabase emails a confirmation link, and this app has no real
 inbox for the synthetic addresses it uses.
 
-1. Go to Authentication -> Sign In / Providers -> Email.
-2. Turn off both "Confirm email" and "Require email confirmation".
+1. Go to **Authentication** > **Sign In / Providers** > **Email**.
+2. Turn off both **Confirm email** and **Require email confirmation**.
 3. Save.
 
-## 5. Create your teacher account
+## 4. Create your teacher account
 
-1. Open the deployed site and choose Create account.
-2. Set the role to Teacher.
+1. Open the deployed site and choose **Create account**.
+2. Set the role to **Teacher**.
 3. Sign in.
 
 You are now a teacher. You can create student accounts by inviting the
@@ -88,5 +89,10 @@ For each student who has accepted:
 
 Each student only ever sees their own rows. Each teacher only sees students
 who have explicitly accepted their invite. These rules live in the
-row-level-security policies in app/db/schema.sql - they hold even if
+row-level-security policies in `app/db/schema.sql` - they hold even if
 someone calls the API directly.
+
+## If you want to start a different Supabase project
+
+Run `app/db/schema.sql` there as well, then point `app/js/config.js` at
+the new URL and key. Nothing else needs changing.
