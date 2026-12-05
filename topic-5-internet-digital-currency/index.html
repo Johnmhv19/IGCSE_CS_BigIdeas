@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app/css/app.css">
 <style>/* ============================================================
    IGCSE CS 0478 — Topic 5 Lesson Interactive
    Light, Notion-inspired: white surfaces, hairline borders,
@@ -430,6 +431,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;font-size:.77rem;color:va
       </div>
     </div>
     <div class="top-spacer"></div>
+    <div id="topControls" style="display:flex;align-items:center;gap:8px"></div>
     <button class="tbtn" id="btnGuide" title="Open the tutor's running guide">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6.253v13m0-13C10.832 6.253 9.994 5.91 9 5.91c-1.105 0-2 .9-2 2v6c0 1.1.895 2 2 2 1.105 0 2-.9 2-2v-6c0-1.1-.895-2-2-2zM18 12a6 6 0 0 0-12 0"/></svg>
       Tutor Guide
@@ -1555,6 +1557,7 @@ const SORT_ITEMS = [
         '<p><b>The one rule to remember:</b> the internet is the <b>roads</b>; the web is the <b>traffic on some of those roads</b>. Email, game servers and video calls are also traffic on the internet \u2014 none of them are the web.</p>'+
         '<p>Only the cables, routers and servers are infrastructure. Everything else on this list is a service or a resource running on top of it.</p>');
       if(correct===cards.length) markDone('s1');
+      if(window.MavisTrack) MavisTrack.recordSection('s1', correct, cards.length);
     } else {
       fb($('#sortFb'), 'show', '<h5>Keep going</h5><p>'+done.length+' of '+cards.length+' sorted. '+(correct===done.length?'All correct so far. ':'')+'What is the web made of, and what carries it?</p>');
     }
@@ -1730,6 +1733,7 @@ const PART_META = {
       '<p><b>The three-part split:</b> <span class="hl">protocol</span> = the rules for connecting · <span class="hl">domain name</span> = which website · <span class="hl">file/page name</span> = which page on it.</p>'+
       '<p class="mini" style="margin:0">Exam tip: if you are asked to "describe the parts of a URL", name all three and say what each one tells you. If you are given a URL to dissect, point at each section and say what it is.</p>');
     if(right===3) markDone('s2');
+    if(window.MavisTrack) MavisTrack.recordSection('s2', right, 3);
   });
   $('#buildReset').addEventListener('click', ()=>{ renderBuild(); const f=$('#buildFb'); f.className='feedback'; f.innerHTML=''; });
   renderBuild();
@@ -1794,6 +1798,7 @@ const HTTPQ = [
       fb(fbe, ok?'ok':'no', '<h5>'+(ok?'Correct.':'Not quite.')+'</h5><p>'+q.why+'</p>');
       if(answered===HTTPQ.length){
         if(correct===HTTPQ.length) markDone('s3');
+        if(window.MavisTrack) MavisTrack.recordSection('s3', correct, HTTPQ.length);
         else {
           const g = document.createElement('div');
           g.className='feedback show';
@@ -1837,6 +1842,7 @@ const BROWSER_FNS = [
           '<p>The syllabus lists exactly six: <b>bookmarks/favourites, history, multiple tabs, cookies, navigation tools, address bar</b>.</p>'+
           '<p>Remember the main purpose comes first: <b>the browser renders HTML and displays web pages</b>. All six functions are things the browser does <i>on top of</i> that.</p>');
         markDone('s4');
+        if(window.MavisTrack) MavisTrack.recordSection('s4', Object.keys(seen).length, BROWSER_FNS.length);
       }
     });
   });
@@ -2046,6 +2052,7 @@ const JOURNEY = [
         '<p><b>Correct order:</b> 1 browser \u2192 2 DNS \u2192 3 IP address \u2192 4 web server \u2192 5 HTML page.</p>'+
         '<p class="mini" style="margin:0">In an exam, present this as a <b>sequence</b>. "The browser \u2026 the DNS \u2026 the server \u2026" earns the marks; a list of five nouns in the wrong order does not.</p>');
       if(good===ROLES.length) markDone('s5');
+      if(window.MavisTrack) MavisTrack.recordSection('s5', good, ROLES.length);
     } else {
       fb($('#roleFb'),'show','<h5>Keep going</h5><p>'+n+' of 5 placed.</p>');
     }
@@ -2175,6 +2182,7 @@ const COOKIE_MAP = {
         '<p><b>The four syllabus uses of cookies:</b> saving personal details · tracking user preferences · holding items in an online shopping cart · storing login details.</p>'+
         '<p><b>Where they live:</b> on the <b>user\'s device</b>. The browser stores them. That is why it is listed as a <i>function of a web browser</i> in 5.1(4).</p>');
       if(good===COOKIE_JOBS.length) markDone('s6');
+      if(window.MavisTrack) MavisTrack.recordSection('s6', good, COOKIE_JOBS.length);
     } else {
       fb($('#ckFb'),'show','<h5>Keep going</h5><p>'+vals.length+' of 4 matched.</p>');
     }
@@ -2240,6 +2248,7 @@ const DC_USES = [
       '<p><b>A digital currency is one that only exists electronically.</b> Notice that a bank balance also exists electronically \u2014 so what distinguishes a digital currency is that the record of who owns what is not held by one bank, but is spread across a network of computers.</p>'+
       '<p class="mini" style="margin:0">Uses are anything where electronic money buys something: in-game items, app purchases, subscriptions, creator tipping, digital gift cards, and sending money across borders.</p>');
     if(right===DC_USES.length) markDone('s7');
+    if(window.MavisTrack) MavisTrack.recordSection('s7', right, DC_USES.length);
   });
 })();
 
@@ -2407,6 +2416,7 @@ const BC_ORDER = ['req','block','hash','link','add','confirm'];
         '<p><b>Correct sequence:</b> transaction requested \u2192 grouped into a block \u2192 block\'s hash calculated \u2192 previous block\'s hash stored in it \u2192 block added to the chain \u2192 network checks and confirms it.</p>'+
         '<p class="mini" style="margin:0">That is the <b>process</b> the syllabus asks for in 5.2(2). Present it as a sequence with connectives: "First\u2026 then\u2026 next\u2026 finally\u2026".</p>');
       if(good===BC_STEPS.length) markDone('s8b');
+      if(window.MavisTrack) MavisTrack.recordSection('s8', good, BC_STEPS.length);
     } else {
       fb($('#bcFb'),'show','<h5>Keep going</h5><p>'+n+' of 6 placed.</p>');
     }
@@ -2508,6 +2518,7 @@ const TXNS = [
         g.innerHTML='<h5>Section score: '+right+' / '+TXQ.length+'</h5>';
         host.appendChild(g);
         if(right===TXQ.length) markDone('s9b');
+        if(window.MavisTrack) MavisTrack.recordSection('s9', right, TXQ.length);
       }
     });
     card.appendChild(fbe);
@@ -2684,6 +2695,7 @@ const QUIZ = [
       b.querySelector('.mark').textContent = ok?'CORRECT':'NO';
       Array.from(b.parentElement.children).forEach(x=>{ if(x!==b) x.classList.add('locked'); });
       fb(fbe, ok?'ok':'no', '<h5>'+(ok?'Correct.':'Not quite.')+'</h5><p>'+q.why+'</p>');
+      if(window.MavisTrack) MavisTrack.recordAnswer('s11-quiz', qi+1, ok, it.t);
       const n=Object.keys(answered).length;
       const right=Object.keys(answered).filter(k=>{
         const bb = host.querySelectorAll('.q')[k].querySelectorAll('.opt');
@@ -2701,6 +2713,7 @@ const QUIZ = [
               : 'Go back through the sections slowly. Use the Tutor Notes on each one; they contain the exact phrases the exam wants.')+'</p>'+
           '<p class="mini" style="margin:0"><b>Exam tip:</b> in a "describe" question, write a full sentence with a cause and an effect. "Cookies are stored on the user\'s device so the website can recognise the user" \u2014 not just "cookies are stored on the device".</p>');
         if(pct>=80) markDone('s11');
+        if(window.MavisTrack) MavisTrack.recordSection('s11', right, QUIZ.length);
       }
     });
     card.appendChild(fbe);
@@ -2796,5 +2809,12 @@ document.addEventListener('keydown', e=>{
 init();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="app/js/config.js"></script>
+<script src="app/js/supabase-client.js"></script>
+<script src="app/js/auth-ui.js"></script>
+<script src="app/js/tracker.js"></script>
+<script src="app/js/dashboards.js"></script>
+<script src="app/js/router.js"></script>
 </body>
 </html>
