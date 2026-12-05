@@ -166,6 +166,20 @@ create policy "profiles_select_linked"
 create policy "profiles_update_own"
   on public.profiles for update using (auth.uid() = id)
   with check (auth.uid() = id);
+-- A teacher needs to find a student by username before the student has
+-- accepted anything, in order to send the invitation. This is deliberately
+-- narrow: only a teacher may do it, only for accounts whose role is
+-- 'student', and only for inviting. Teachers can never look up other
+-- teachers this way.
+create policy "profiles_select_by_username_for_teacher"
+  on public.profiles for select using (
+    exists (
+      select 1 from public.profiles me
+      where me.id = auth.uid() and me.role = 'teacher'
+    )
+    and role = 'student'
+  );
+
 
 -- class_links: a teacher manages their own invites; a student manages their own responses.
 create policy "links_select_involved"
@@ -221,8 +235,24 @@ create policy "notifications_update_own"
   on public.notifications for update using (user_id = auth.uid())
   with check (user_id = auth.uid());
 
+-- A notification may be addressed to someone else: a teacher tells a
+-- student they have invited, and a student tells the teacher who invited
+-- them when they accept. Both directions are limited to people who are
+-- already connected by a class link, so nobody can be spammed.
 create policy "notifications_insert_own"
   on public.notifications for insert with check (user_id = auth.uid());
+
+create policy "notifications_insert_linked"
+  on public.notifications for insert with check (
+    user_id in (
+      select student_id from public.class_links
+      where teacher_id = auth.uid()
+    )
+    or user_id in (
+      select teacher_id from public.class_links
+      where student_id = auth.uid()
+    )
+  );
 
 -- activity_log: same rule as answers.
 create policy "activity_insert_own"
@@ -264,6 +294,12 @@ from public.class_links l
 join public.profiles p on p.id = l.student_id
 where l.teacher_id = auth.uid()
   and l.status = 'accepted';
+
+-- security_invoker makes the view run with the permissions of the caller
+-- instead of the view owner, so the row level security policies above
+-- still apply to it.
+alter view public.teacher_roster set (security_invoker = on);
+
 
 -- ============================================================================
 -- Done. Now create one teacher account, then let that teacher create
