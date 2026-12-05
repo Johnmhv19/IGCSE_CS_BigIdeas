@@ -1,6 +1,6 @@
 # IGCSE_CS_BigIdeas
 
-A platform to practice Cambridge IGCSE Computer Science 0478 (2026–2028) Big ideas
+A platform to practice Cambridge IGCSE Computer Science 0478 (2026-2028) Big ideas
 
 ## Lessons
 
@@ -30,8 +30,22 @@ one running scenario (a gaming content creator launching a channel).
 
 Syllabus reference: Cambridge IGCSE Computer Science 0478, syllabus for 2026, 2027 and 2028.
 
+## Accounts, progress tracking and teacher dashboards
+
+The lesson optionally runs with real student and teacher accounts, backed by Supabase.
+Students sign up with a username and password, their answers and section progress are
+saved, and a teacher can add students by username, review every student's work and
+answers, and follow activity over time. Students must accept an invitation before any
+of their work is shared.
+
+Without a backend configured the lesson still works exactly as before, just without
+saving progress.
+
+Setup instructions: [SETUP.md](topic-5-internet-digital-currency/SETUP.md)
+
 ### Viewing locally
 
 Open topic-5-internet-digital-currency/index.html directly in any browser, or serve it:
 
     python3 -m http.server
+
