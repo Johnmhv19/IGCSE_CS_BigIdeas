@@ -132,9 +132,14 @@
         window.dispatchEvent(new CustomEvent('auth:changed'));
       }).catch(function (e) {
         var m = (e && e.message) ? e.message : 'Something went wrong.';
-        if (/Invalid login credentials/i.test(m)) m = 'That username or password is not right.';
-        if (/User already registered/i.test(m)) m = 'That username is already taken. Try signing in instead.';
-        if (/duplicate key/i.test(m)) m = 'That username is already taken. Try signing in instead.';
+        var raw = (e && (e.error_description || (e.error && e.error.message) || e.msg)) || '';
+        var combined = m + ' ' + raw;
+        if (/Invalid login credentials/i.test(combined)) m = 'That username or password is not right.';
+        else if (/User already registered/i.test(combined)) m = 'That username is already taken. Try signing in instead.';
+        else if (/duplicate key/i.test(combined)) m = 'That username is already taken. Try signing in instead.';
+        else if (/rate limit|too many/i.test(combined)) m = 'Too many attempts just now. Wait a minute and try again.';
+        else if (/email.*invalid|invalid.*email/i.test(combined)) m = 'That username could not be used. Try a different one.';
+        else if (/not confirmed/i.test(combined)) m = 'This account still needs its email link confirmed. Ask your teacher to check the site setup.';
         say(m, true);
       });
     }

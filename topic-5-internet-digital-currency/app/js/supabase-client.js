@@ -56,11 +56,23 @@
   }
 
   /* ---------- auth actions ---------- */
+  /* Supabase validates the email address even when no mail is actually sent,
+     and it rejects some reserved-looking domains. The synthetic domain below
+     is a normal, publicly-resolvable shape so it always passes that check.
+     It can be overridden in config.js with EMAIL_DOMAIN. */
+  function emailDomain() {
+    return (cfg.EMAIL_DOMAIN || 'students.igcse.test').replace(/^@/, '');
+  }
+
+  function syntheticEmail(username) {
+    return username.trim().toLowerCase() + '@' + emailDomain();
+  }
+
   function signUp(username, password, displayName, role) {
     var c = getClient();
     if (!c) return Promise.reject(new Error('Supabase not configured'));
     return c.auth.signUp({
-      email: username.trim().toLowerCase() + '@students.igcse.local',
+      email: syntheticEmail(username),
       password: password,
       options: { data: { username: username.trim(), display_name: displayName || username.trim(), role: role || 'student' } }
     });
@@ -70,7 +82,7 @@
     var c = getClient();
     if (!c) return Promise.reject(new Error('Supabase not configured'));
     return c.auth.signInWithPassword({
-      email: username.trim().toLowerCase() + '@students.igcse.local',
+      email: syntheticEmail(username),
       password: password
     });
   }
