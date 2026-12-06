@@ -31,6 +31,18 @@ It should report success. It creates 6 tables, 19 row-level-security
 policies, the profile trigger and the `teacher_roster` view. It is safe to
 run more than once - everything uses `if not exists`.
 
+> **Already ran the schema before 6 December 2026?** Then also run
+> `app/db/fix-recursion.sql` (same place, SQL Editor). An earlier version of
+> the schema had a policy that queried `public.profiles` from inside a policy
+> on `public.profiles`, which Postgres rejects with:
+>
+>     42P17: infinite recursion detected in policy for relation "profiles"
+>
+> That error breaks **every** signed-in user, so nobody can sign in at all.
+> The fix drops that one policy and replaces it with an equivalent that goes
+> through a `security definer` helper function. It is safe to run more than
+> once.
+
 ## 2. Add your keys (1 minute)
 
 1. In the dashboard go to **Project Settings** > **API** (or **Data API**

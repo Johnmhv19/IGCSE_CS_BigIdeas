@@ -171,12 +171,32 @@ create policy "profiles_update_own"
 -- narrow: only a teacher may do it, only for accounts whose role is
 -- 'student', and only for inviting. Teachers can never look up other
 -- teachers this way.
+-- A teacher needs to find a student by username before the student has
+-- accepted anything, in order to send the invitation. This is deliberately
+-- narrow: only a teacher may do it, and only for accounts whose role is
+-- 'student'. Teachers can never look up other teachers this way.
+--
+-- The role check goes through a security definer function on purpose. A
+-- policy that reads public.profiles directly recurses infinitely, because
+-- evaluating that sub-query re-applies this very policy (Postgres error
+-- 42P17, 'infinite recursion detected in policy'). The function runs with
+-- the owner's rights, so row level security does not apply inside it.
+create or replace function public.current_user_role()
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select role from public.profiles where id = auth.uid()
+$$;
+
+revoke all on function public.current_user_role() from public;
+grant execute on function public.current_user_role() to authenticated;
+
 create policy "profiles_select_by_username_for_teacher"
   on public.profiles for select using (
-    exists (
-      select 1 from public.profiles me
-      where me.id = auth.uid() and me.role = 'teacher'
-    )
+    public.current_user_role() = 'teacher'
     and role = 'student'
   );
 
