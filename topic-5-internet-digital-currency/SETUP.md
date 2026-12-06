@@ -14,13 +14,22 @@ walks through the one-time setup.
 
 This is the only step that has to be done before anything works.
 
-1. Open your project dashboard > **SQL Editor** > **New query**.
-2. Open `app/db/schema.sql` from this repo (it is also in the deployed
-   site at `app/db/schema.sql`), copy all of it, and paste it in.
-3. Click **Run**. It should report success.
+**Copy the SQL text, not the file path.** The SQL Editor only accepts SQL
+statements - pasting a filename like `app/db/schema.sql` gives:
 
-This creates 6 tables, 19 row-level-security policies, the profile trigger
-and the `teacher_roster` view. It is safe to run more than once.
+    ERROR: 42601: syntax error at or near "app"
+
+To get the SQL into the editor:
+
+1. Open the raw file in your browser:
+   `https://johnmhv19.github.io/IGCSE_CS_BigIdeas/topic-5-internet-digital-currency/app/db/schema.sql`
+2. Select all the text (Ctrl+A / Cmd+A) and copy it.
+3. In your project dashboard open **SQL Editor** > **New query**.
+4. Paste the copied SQL, then click **Run**.
+
+It should report success. It creates 6 tables, 19 row-level-security
+policies, the profile trigger and the `teacher_roster` view. It is safe to
+run more than once - everything uses `if not exists`.
 
 ## 2. Add your keys (1 minute)
 
